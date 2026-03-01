@@ -1,0 +1,9 @@
+url,url_length,dot_count,has_at,has_https,has_ip,label
+http://example.com,18,1,0,0,0,0
+https://google.com,18,1,0,1,0,0
+http://192.168.0.1/login,24,3,0,0,1,1
+http://secure-bank-login.com,27,2,0,0,0,1
+https://amazon.com,18,1,0,1,0,0
+http://verify-paypal-account.com,30,2,0,0,0,1
+http://facebook.com,19,1,0,0,0,0
+http://update-bank-info.net,24,1,0,0,0,1

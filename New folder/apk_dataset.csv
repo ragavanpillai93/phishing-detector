@@ -1,0 +1,7 @@
+apk_name,total_permissions,dangerous_permissions,has_sms_permission,has_internet_permission,hardcoded_url_count,label
+safe_app.apk,8,1,0,1,0,0
+banking_app.apk,15,5,1,1,2,1
+chat_app.apk,10,2,0,1,0,0
+free_rewards.apk,18,8,1,1,5,1
+game_app.apk,6,0,0,1,0,0
+update_service.apk,20,10,1,1,6,1

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px;
+            display: inline-block;
+            width: 250px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid gray;
+        }
+
+        th {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<h1>🛡 Admin Dashboard</h1>
+
+<div class="card">
+    <h2>Total Users</h2>
+    <h1>{{ total_users }}</h1>
+</div>
+
+<div class="card">
+    <h2>Total Scans</h2>
+    <h1>{{ total_scans }}</h1>
+</div>
+
+<br><br>
+
+<canvas id="pieChart" width="400" height="200"></canvas>
+
+<script>
+const ctx = document.getElementById('pieChart').getContext('2d');
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Safe', 'Phishing'],
+        datasets: [{
+            data: [{{ safe_count }}, {{ phishing_count }}],
+            backgroundColor: ['#00ff88', '#ff4d4d']
+        }]
+    }
+});
+</script>
+
+<h2>Recent Activity</h2>
+
+<table>
+<tr>
+<th>User</th>
+<th>URL</th>
+<th>Result</th>
+</tr>
+
+{% for item in recent_activity %}
+<tr>
+<td>{{ item[0] }}</td>
+<td>{{ item[1] }}</td>
+<td>{{ item[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

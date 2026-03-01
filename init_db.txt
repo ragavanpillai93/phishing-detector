@@ -1,0 +1,49 @@
+def init_db():
+    import sqlite3
+    from werkzeug.security import generate_password_hash
+
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+
+    # ===============================
+    # USERS TABLE (with role column)
+    # ===============================
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password TEXT,
+        role TEXT DEFAULT 'user'
+    )
+    """)
+
+    # ===============================
+    # HISTORY TABLE
+    # ===============================
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT,
+        url TEXT,
+        result TEXT
+    )
+    """)
+
+    # ===============================
+    # CREATE DEFAULT ADMIN (ONLY IF NOT EXISTS)
+    # ===============================
+    cursor.execute("SELECT * FROM users WHERE username = ?", ("admin",))
+    admin_exists = cursor.fetchone()
+
+    if not admin_exists:
+        admin_password = generate_password_hash("admin123")
+        cursor.execute(
+            "INSERT INTO users (username, password, role) VALUES (?, ?, ?)",
+            ("admin", admin_password, "admin")
+        )
+        print("✅ Default admin created")
+    else:
+        print("ℹ Admin already exists")
+
+    conn.commit()
+    conn.close()
